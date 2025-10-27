@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# scira - AI Research Assistant
 
-## Getting Started
+Intelligent AI research assistant built with Next.js 16 and Vercel AI SDK. Access 20+ AI models from multiple providers in one beautiful interface.
 
-First, run the development server:
+## Features
+
+- 🔍 **3 Search Modes**: Quick, Pro, and Deep Research (like Perplexity)
+- 🤖 **Multiple AI Providers**: GitHub Models, AWS Bedrock, Google, OpenRouter
+- ⚡ **20+ Models**: GPT-4o, Claude 3.5, Gemini 2.0, o1, Llama, DeepSeek
+- 🎛️ **Configurable Models**: Set which model to use for each search mode
+- 🔄 **Real-time Streaming**: Live AI responses
+- 🎨 **Modern Dark UI**: Beautiful, clean interface
+- 📝 **Markdown Support**: Rich text formatting
+- 🚀 **Next.js 16**: Latest features
+- 🔐 **Secure**: API keys server-side only
+
+## Quick Start
 
 ```bash
+# Install dependencies
+npm install
+
+# Copy environment file
+cp .env.example .env.local
+
+# Add at least one API key to .env.local
+# OPENROUTER_API_KEY=sk-or-your-key-here
+
+# Configure which models to use (optional)
+# QUICK_SEARCH_MODEL=google/gemini-2.0-flash-exp:free
+# PRO_SEARCH_MODEL=us.anthropic.claude-3-5-sonnet-20241022-v2:0
+# DEEP_SEARCH_MODEL=o1-preview
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:5173
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+See [QUICKSTART.md](./QUICKSTART.md) for detailed setup instructions.  
+See [MODEL_CONFIGURATION.md](./MODEL_CONFIGURATION.md) for model configuration guide.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Supported Models
 
-## Learn More
+### OpenRouter (Recommended - One Key, Many Models)
+- Gemini 2.0 Flash (Free)
+- GPT-4o, Claude 3.5 Sonnet
+- Llama 3.3 70B, DeepSeek Chat
+- Qwen 2.5 72B, and 200+ more
 
-To learn more about Next.js, take a look at the following resources:
+### OpenAI
+- GPT-4o, GPT-4o Mini, GPT-4 Turbo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Anthropic
+- Claude 3.5 Sonnet, Claude 3.5 Haiku
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Google
+- Gemini 2.0 Flash, Gemini 1.5 Pro
 
-## Deploy on Vercel
+### Mistral
+- Mistral Large, Mistral Small
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Get API Keys
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **OpenRouter**: https://openrouter.ai/keys (Access 200+ models)
+- **OpenAI**: https://platform.openai.com/api-keys
+- **Anthropic**: https://console.anthropic.com/
+- **Google**: https://aistudio.google.com/app/apikey
+- **Mistral**: https://console.mistral.ai/
+
+## Tech Stack
+
+- Next.js 16
+- Vercel AI SDK
+- TypeScript
+- Tailwind CSS 4
+- Zustand
+
+## License
+
+MIT

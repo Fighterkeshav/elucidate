@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Dark theme colors */
+  --color-bg-primary: #0a0a0a;
+  --color-bg-secondary: #1a1a1a;
+  --color-bg-tertiary: #2a2a2a;
+  --color-bg-hover: #333333;
+  --color-bg-active: #404040;
+  
+  --color-text-primary: #ececec;
+  --color-text-secondary: #b4b4b4;
+  --color-text-tertiary: #8b8b8b;
+  
+  --color-border: #2a2a2a;
+  --color-border-hover: #404040;
+  
+  --color-accent: #10a37f;
+  --color-accent-hover: #0d8a6a;
+  
+  /* Sidebar specific */
+  --color-sidebar-bg: #171717;
+  --color-sidebar-item-hover: #2a2a2a;
+  --color-sidebar-item-active: #343541;
+  
+  /* Input specific */
+  --color-input-bg: #2f2f2f;
+  --color-input-border: #4a4a4a;
+  --color-input-focus: #565869;
+  
+  /* Button colors */
+  --color-button-primary-bg: #10a37f;
+  --color-button-primary-hover: #0d8a6a;
+  --color-button-secondary-bg: #2a2a2a;
+  --color-button-secondary-hover: #3a3a3a;
+
+  --background: #0a0a0a;
+  --foreground: #ececec;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom utilities */
+@utility scrollbar-hidden {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility sidebar-gradient {
+  background: linear-gradient(180deg, var(--color-sidebar-bg) 0%, #0f0f0f 100%);
+}
+
+@utility input-focus-ring {
+  &:focus {
+    outline: none;
+    border-color: var(--color-input-focus);
+    box-shadow: 0 0 0 1px var(--color-input-focus);
+  }
+}
+
+@utility nav-item-transition {
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
