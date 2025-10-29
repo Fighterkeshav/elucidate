@@ -55,7 +55,7 @@ export function getModelForSearchMode(mode: SearchMode): string {
       );
     case "deep":
       // Fixed model - no user selection
-      return process.env.NEXT_PUBLIC_DEEP_SEARCH_MODEL || "gemini-2.5-pro";
+      return process.env.NEXT_PUBLIC_DEEP_SEARCH_MODEL || "gpt-5";
     default:
       return process.env.NEXT_PUBLIC_DEFAULT_MODEL || "gemini-2.5-flash";
   }

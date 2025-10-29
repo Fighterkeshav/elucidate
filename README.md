@@ -1,4 +1,4 @@
-# scira - AI Research Assistant
+# Elucidate - AI Research Assistant
 
 Intelligent AI research assistant built with Next.js 16 and Vercel AI SDK. Access 20+ AI models from multiple providers in one beautiful interface.
 

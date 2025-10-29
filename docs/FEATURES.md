@@ -1,11 +1,13 @@
-# Scira Features
+# Elucidate Features
 
 A comprehensive AI-powered search engine with advanced capabilities.
 
 ## 🔍 Search Modes
 
 ### Quick Mode
+
 Fast answers with essential tools:
+
 - Web search (5 sources)
 - Real-time weather
 - Calculator
@@ -13,7 +15,9 @@ Fast answers with essential tools:
 - Date & time
 
 ### Pro Mode
+
 Balanced search with advanced features:
+
 - Web search (8 sources)
 - Academic paper search
 - YouTube video search
@@ -25,7 +29,9 @@ Balanced search with advanced features:
 - All Quick mode tools
 
 ### Deep Research Mode
+
 Comprehensive research with all tools:
+
 - Web search (15 sources)
 - Reddit discussions
 - Code execution
@@ -38,22 +44,26 @@ Comprehensive research with all tools:
 ### Core Search & Information
 
 #### Web Search
+
 - Powered by Exa AI
 - Neural search for better relevance
 - English-only results
 - Source citations
 
 #### URL Content Extraction
+
 - Extract content from any URL
 - Analyze web pages
 - Get summaries
 
 #### Academic Search
+
 - Search arXiv, Google Scholar, PubMed
 - Get paper abstracts
 - Research citations
 
 #### YouTube Search
+
 - Find relevant videos
 - Get video metadata
 - Captions and timestamps
@@ -61,12 +71,14 @@ Comprehensive research with all tools:
 ### Financial Tools
 
 #### Stock Information
+
 - Real-time stock prices
 - Price charts
 - Market data
 - Change percentages
 
 #### Currency Converter
+
 - Real-time exchange rates
 - 150+ currencies
 - Historical data
@@ -74,6 +86,7 @@ Comprehensive research with all tools:
 ### Entertainment & Media
 
 #### Movie/TV Search
+
 - Powered by OMDb (free)
 - IMDb ratings and reviews
 - Cast and director information
@@ -81,6 +94,7 @@ Comprehensive research with all tools:
 - Plot summaries
 
 #### News Search
+
 - Latest news articles
 - Category filtering
 - Multiple sources
@@ -89,6 +103,7 @@ Comprehensive research with all tools:
 ### Productivity Tools
 
 #### Weather Information
+
 - Current conditions (powered by wttr.in - no API key needed)
 - Temperature, humidity
 - Wind speed
@@ -96,21 +111,25 @@ Comprehensive research with all tools:
 - Visibility
 
 #### Translation
+
 - 100+ languages
 - Auto-detect source
 - Powered by LibreTranslate
 
 #### Calculator
+
 - Mathematical expressions
 - Safe evaluation
 - Instant results
 
 #### Date & Time
+
 - Current date/time
 - Timezone support
 - Multiple formats
 
 #### Code Execution
+
 - JavaScript evaluation
 - Safe sandbox
 - Math operations
@@ -119,6 +138,7 @@ Comprehensive research with all tools:
 ### Social & Community
 
 #### Reddit Search
+
 - Search discussions
 - Time range filtering
 - Community insights
@@ -127,6 +147,7 @@ Comprehensive research with all tools:
 ### Location Services
 
 #### Location Search
+
 - Find places
 - Get coordinates
 - Address lookup
@@ -135,33 +156,39 @@ Comprehensive research with all tools:
 ## 🤖 AI Models
 
 ### Fast Models
+
 - Gemini 2.5 Flash
 - GPT-4o Mini
 - Claude 3.5 Haiku
 
 ### Balanced Models
+
 - GPT-5
 - GPT-4o
 - Claude Sonnet 4.5
 - Gemini 2.5 Pro
 
 ### Advanced Models
+
 - Claude Opus 4.1
 - o1 Preview
 
 ### Reasoning Models
+
 - o1
 - o1 Mini
 
 ## 🔧 Setup Requirements
 
 ### Required APIs
+
 1. **Google AI** (Gemini models) - Free tier available
 2. **AWS Bedrock** (Claude models) - Pay per use
 3. **GitHub Models** (OpenAI models) - Free for developers
 4. **Exa AI** (Web search) - 1,000 free searches/month
 
 ### Optional APIs
+
 1. **Tavily** - Reddit search (free tier available)
 2. **OMDb** - Movie/TV data (free - 1,000 requests/day, uses demo key if not configured)
 3. **Google Maps** - Location services (free tier: $200 credit/month)
@@ -169,6 +196,7 @@ Comprehensive research with all tools:
 ## 📊 Usage Examples
 
 ### Quick Search
+
 ```
 "What's the weather in Tokyo?"
 "Convert 100 USD to EUR"
@@ -176,6 +204,7 @@ Comprehensive research with all tools:
 ```
 
 ### Pro Search
+
 ```
 "Find recent research papers on quantum computing"
 "What are the best sci-fi movies of 2024?"
@@ -184,6 +213,7 @@ Comprehensive research with all tools:
 ```
 
 ### Deep Research
+
 ```
 "Analyze the impact of AI on healthcare with sources"
 "Compare electric vehicle technologies from multiple sources"

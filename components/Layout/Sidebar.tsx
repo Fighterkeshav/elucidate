@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { 
   ScriptLogoIcon, 
   PlusIcon,
@@ -22,6 +23,8 @@ import { CollapsibleNavItem } from './CollapsibleNavItem';
 import { NavItem } from './NavItem';
 import { ThemeSelector } from './ThemeSelector';
 import { UserProfile } from './UserProfile';
+import { useChatStore } from '@/stores/chatStore';
+import { getChats } from '@/lib/chat-history';
 
 interface SidebarProps {
   user: {
@@ -29,23 +32,56 @@ interface SidebarProps {
     plan: string;
     avatar: string;
   };
-  recentChats: Array<{ id: string; title: string }>;
+  recentChats?: Array<{ id: string; title: string }>;
 }
 
-export function Sidebar({ user, recentChats }: SidebarProps) {
+export function Sidebar({ user, recentChats: initialChats }: SidebarProps) {
   const pathname = usePathname();
+  const [recentChats, setRecentChats] = useState(initialChats || []);
+  const { clearMessages, setCurrentChatId } = useChatStore();
+
+  // Load chats from database
+  useEffect(() => {
+    async function loadChats() {
+      try {
+        const { chats } = await getChats();
+        if (chats && Array.isArray(chats)) {
+          setRecentChats(chats.slice(0, 10).map((chat: any) => ({
+            id: chat.id,
+            title: chat.title,
+          })));
+        }
+      } catch (error) {
+        console.error('Failed to load chats:', error);
+        // Keep using initial chats if API fails
+      }
+    }
+    loadChats();
+  }, []);
+
+  const handleNewChat = () => {
+    clearMessages();
+    setCurrentChatId(null);
+    // Navigate to home
+    if (typeof window !== 'undefined') {
+      window.location.href = '/';
+    }
+  };
 
   return (
     <aside className="w-60 bg-[#171717] flex flex-col h-screen text-neutral-200">
       {/* Logo */}
       <div className="p-4 flex items-center gap-2">
         <ScriptLogoIcon width={28} height={28} color="#10a37f" />
-        <span className="text-xl font-semibold text-neutral-100">scira</span>
+        <span className="text-xl font-semibold text-neutral-100">Elucidate</span>
       </div>
 
       {/* New Chat Button */}
       <div className="px-3 mb-2">
-        <button className="w-full flex items-center gap-3 px-3 py-2.5 bg-white/5 hover:bg-white/10 text-neutral-200 rounded-lg text-sm font-medium transition-colors">
+        <button 
+          onClick={handleNewChat}
+          className="w-full flex items-center gap-3 px-3 py-2.5 bg-white/5 hover:bg-white/10 text-neutral-200 rounded-lg text-sm font-medium transition-colors"
+        >
           <PlusIcon width={18} height={18} />
           <span>New Chat</span>
         </button>
@@ -69,14 +105,18 @@ export function Sidebar({ user, recentChats }: SidebarProps) {
           icon={<HistoryIcon width={18} height={18} />}
           defaultOpen={true}
         >
-          {recentChats.map((chat) => (
-            <NavItem
-              key={chat.id}
-              label={chat.title}
-              icon={<ChatIcon width={16} height={16} />}
-              path={`/chat/${chat.id}`}
-            />
-          ))}
+          {recentChats.length === 0 ? (
+            <div className="px-3 py-2 text-xs text-neutral-500">No recent chats</div>
+          ) : (
+            recentChats.map((chat) => (
+              <NavItem
+                key={chat.id}
+                label={chat.title}
+                icon={<ChatIcon width={16} height={16} />}
+                path={`/chat/${chat.id}`}
+              />
+            ))
+          )}
           <NavItem
             label="View All"
             icon={<ListIcon width={16} height={16} />}

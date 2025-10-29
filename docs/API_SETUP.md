@@ -1,6 +1,6 @@
 # API Setup Guide
 
-Complete guide to setting up all API integrations for Scira.
+Complete guide to setting up all API integrations for Elucidate.
 
 ## Required APIs
 

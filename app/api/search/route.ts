@@ -1,73 +1,98 @@
-// Web search API using Exa AI (optional)
-// This provides cited sources for research queries
+import { streamText, convertToUIMessageStream } from 'ai';
+import { createOpenAI } from '@ai-sdk/openai';
+import { createGoogleGenerativeAI } from '@ai-sdk/google';
+import { createAmazonBedrock } from '@ai-sdk/amazon-bedrock';
+import { webSearchTool } from '@/lib/tools/web-search';
+import { retrieveTool } from '@/lib/tools/retrieve';
 
-export const maxDuration = 30;
-
-interface ExaSearchResult {
-  title: string;
-  url: string;
-  text: string;
-  score: number;
-}
+export const maxDuration = 60;
 
 export async function POST(req: Request) {
   try {
-    const { query, numResults = 5 } = await req.json();
+    const { messages, model, id } = await req.json();
 
-    if (!query) {
-      return Response.json(
-        { error: 'Query is required' },
-        { status: 400 }
-      );
-    }
+    console.log('🔍 Search API:', { model, messageCount: messages.length, chatId: id });
 
-    const exaApiKey = process.env.EXA_API_KEY;
+    // Get the appropriate provider
+    let aiModel;
     
-    if (!exaApiKey) {
-      return Response.json(
-        { error: 'Exa API key not configured' },
-        { status: 400 }
-      );
+    if (model.includes('gemini')) {
+      const google = createGoogleGenerativeAI({
+        apiKey: process.env.GOOGLE_API_KEY,
+      });
+      aiModel = google(model);
+    } else if (model.includes('gpt') || model.includes('o1')) {
+      const githubOpenAI = createOpenAI({
+        apiKey: process.env.GITHUB_TOKEN,
+        baseURL: 'https://models.inference.ai.azure.com',
+      });
+      const githubModelId = model.startsWith('openai/') ? model : `openai/${model}`;
+      aiModel = githubOpenAI(githubModelId);
+    } else if (model.includes('claude')) {
+      const bedrock = createAmazonBedrock({
+        region: process.env.AWS_REGION || 'us-east-1',
+        accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+      });
+      aiModel = bedrock(model);
+    } else {
+      // Default to Gemini Flash
+      const google = createGoogleGenerativeAI({
+        apiKey: process.env.GOOGLE_API_KEY,
+      });
+      aiModel = google('gemini-2.5-flash');
     }
 
-    // Call Exa AI search API
-    const response = await fetch('https://api.exa.ai/search', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': exaApiKey,
+    const result = streamText({
+      model: aiModel,
+      messages,
+      system: `You are Elucidate, an advanced AI research assistant.
+
+When users ask questions:
+1. Use web_search tool to find current, accurate information
+2. Use retrieve tool to get detailed content from specific URLs
+3. Always cite your sources with proper formatting
+4. Provide comprehensive, well-researched answers
+5. For current events, always search the web first
+
+Current date: ${new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })}
+
+IMPORTANT: When you use tools, explain what you're doing and why.`,
+      tools: {
+        web_search: webSearchTool(),
+        retrieve: retrieveTool(),
       },
-      body: JSON.stringify({
-        query,
-        numResults,
-        useAutoprompt: true,
-        type: 'neural',
-        contents: {
-          text: true,
-        },
-      }),
+      maxSteps: 5,
+      toolChoice: 'auto',
+      onStepFinish: (step) => {
+        console.log('Step finished:', {
+          stepType: step.stepType,
+          toolCalls: step.toolCalls?.length || 0,
+          toolResults: step.toolResults?.length || 0,
+        });
+      },
+      onFinish: (event) => {
+        console.log('✅ Request completed:', event.finishReason);
+      },
+      onError: (error) => {
+        console.error('❌ Request failed:', error);
+      },
     });
 
-    if (!response.ok) {
-      throw new Error(`Exa API error: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    
-    // Format results
-    const sources = data.results.map((result: ExaSearchResult) => ({
-      title: result.title,
-      url: result.url,
-      snippet: result.text?.substring(0, 200) + '...',
-      score: result.score,
-    }));
-
-    return Response.json({ sources });
+    // Convert to UI message stream
+    return result.toDataStreamResponse();
   } catch (error: any) {
     console.error('Search API error:', error);
-    return Response.json(
-      { error: error.message || 'Internal server error' },
-      { status: 500 }
+    return new Response(
+      JSON.stringify({ error: error.message || 'Failed to process request' }),
+      {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      }
     );
   }
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "scira - AI Research Assistant",
+  title: "Elucidate - AI Research Assistant",
   description: "Intelligent AI research assistant powered by multiple LLM providers",
 };
 

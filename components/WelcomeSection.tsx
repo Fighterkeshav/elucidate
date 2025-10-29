@@ -13,7 +13,7 @@ export function WelcomeSection() {
           <path d="M12 9V6M15 12H18M12 15V18M9 12H6" stroke="#10a37f" strokeWidth="1.5" />
         </svg>
       </div>
-      <h1 className="text-4xl font-semibold text-white mb-2">scira</h1>
+      <h1 className="text-4xl font-semibold text-white mb-2">Elucidate</h1>
     </div>
   );
 }

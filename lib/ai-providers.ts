@@ -98,35 +98,15 @@ export function getProviderForModel(modelId: string) {
   return { provider, modelId };
 }
 
-// Available models by provider (organized by category, provider hidden from user)
-// Using only GitHub Models, AWS Bedrock, and Google Gemini (no OpenRouter)
+// Latest models only - simplified selection
 export const availableModels: AIModel[] = [
   // Fast models
-  { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', provider: 'google', contextWindow: 1000000, category: 'fast', description: 'Lightning fast' },
-  { id: 'gemini-flash-latest', name: 'Gemini Flash (Latest)', provider: 'google', contextWindow: 1000000, category: 'fast', description: 'Always latest' },
-  { id: 'gpt-4o-mini', name: 'GPT-4o Mini', provider: 'openai', contextWindow: 128000, category: 'fast', description: 'Fast, via GitHub' },
-  { id: 'global.anthropic.claude-haiku-4-5-20251001-v1:0', name: 'Claude Haiku 4.5', provider: 'bedrock', contextWindow: 200000, category: 'fast', description: 'Quick responses' },
-  { id: 'anthropic.claude-3-5-haiku-20241022-v1:0', name: 'Claude 3.5 Haiku', provider: 'bedrock', contextWindow: 200000, category: 'fast', description: 'Fast Claude' },
-  
-  // Balanced models
-  { id: 'gpt-5', name: 'GPT-5', provider: 'openai', contextWindow: 128000, category: 'balanced', description: 'Latest GPT-5, via GitHub' },
-  { id: 'gpt-4o', name: 'GPT-4o', provider: 'openai', contextWindow: 128000, category: 'balanced', description: 'Best overall, via GitHub' },
-  { id: 'gpt-4.1', name: 'GPT-4.1', provider: 'openai', contextWindow: 1048576, category: 'balanced', description: 'Latest GPT-4, via GitHub' },
-  { id: 'global.anthropic.claude-sonnet-4-5-20250929-v1:0', name: 'Claude Sonnet 4.5', provider: 'bedrock', contextWindow: 200000, category: 'balanced', description: 'Latest Claude' },
-  { id: 'global.anthropic.claude-sonnet-4-20250514-v1:0', name: 'Claude Sonnet 4', provider: 'bedrock', contextWindow: 200000, category: 'balanced', description: 'Highly capable' },
-  { id: 'anthropic.claude-3-7-sonnet-20250219-v1:0', name: 'Claude Sonnet 3.7', provider: 'bedrock', contextWindow: 200000, category: 'balanced', description: 'Advanced' },
-  { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro', provider: 'google', contextWindow: 2000000, category: 'balanced', description: 'Long context' },
-  { id: 'gemini-pro-latest', name: 'Gemini Pro (Latest)', provider: 'google', contextWindow: 2000000, category: 'balanced', description: 'Always latest' },
+  { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', provider: 'google', contextWindow: 1000000, category: 'fast', description: 'Lightning fast responses' },
+  { id: 'global.anthropic.claude-haiku-4-5-20251001-v1:0', name: 'Claude 4.5 Haiku', provider: 'bedrock', contextWindow: 200000, category: 'fast', description: 'Quick and efficient' },
   
   // Advanced models
-  { id: 'global.anthropic.claude-opus-4-1-20250805-v1:0', name: 'Claude Opus 4.1', provider: 'bedrock', contextWindow: 200000, category: 'advanced', description: 'Most capable' },
-  { id: 'global.anthropic.claude-opus-4-20250514-v1:0', name: 'Claude Opus 4', provider: 'bedrock', contextWindow: 200000, category: 'advanced', description: 'Very capable' },
-  { id: 'o1-preview', name: 'o1 Preview', provider: 'openai', contextWindow: 128000, category: 'advanced', description: 'Advanced reasoning, via GitHub' },
-  { id: 'gemini-2.5-flash-preview', name: 'Gemini 2.5 Flash Preview', provider: 'google', contextWindow: 1000000, category: 'advanced', description: 'Preview version' },
-  
-  // Reasoning models
-  { id: 'o1-mini', name: 'o1 Mini', provider: 'openai', contextWindow: 128000, category: 'reasoning', description: 'Fast reasoning, via GitHub' },
-  { id: 'o1', name: 'o1', provider: 'openai', contextWindow: 200000, category: 'reasoning', description: 'Deep reasoning, via GitHub' },
+  { id: 'gpt-5', name: 'GPT-5', provider: 'github', contextWindow: 200000, category: 'advanced', description: 'Most advanced OpenAI model' },
+  { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro', provider: 'google', contextWindow: 2000000, category: 'advanced', description: 'Long context, highly capable' },
 ];
 
 // Get provider instance

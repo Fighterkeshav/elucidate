@@ -13,6 +13,52 @@ export interface WebSearchResponse {
   query: string;
 }
 
+// Calculate relevance score based on multiple factors
+function calculateRelevanceScore(result: SearchResult, query: string): number {
+  let score = result.score || 0.5;
+  
+  // Boost score for query terms in title
+  const queryTerms = query.toLowerCase().split(' ').filter(t => t.length > 2);
+  const titleLower = result.title.toLowerCase();
+  const matchingTerms = queryTerms.filter(term => titleLower.includes(term)).length;
+  score += (matchingTerms / queryTerms.length) * 0.2;
+  
+  // Boost for recent content (if date available)
+  if (result.publishedDate) {
+    const daysOld = (Date.now() - new Date(result.publishedDate).getTime()) / (1000 * 60 * 60 * 24);
+    if (daysOld < 7) score += 0.15;
+    else if (daysOld < 30) score += 0.1;
+    else if (daysOld < 90) score += 0.05;
+  }
+  
+  // Boost for quality domains
+  const qualityDomains = ['reuters.com', 'bbc.com', 'nytimes.com', 'wsj.com', 'bloomberg.com', 'nature.com', 'science.org'];
+  const domain = new URL(result.url).hostname.replace('www.', '');
+  if (qualityDomains.some(d => domain.includes(d))) {
+    score += 0.1;
+  }
+  
+  return Math.min(score, 1.0);
+}
+
+// Ensure domain diversity in results
+function diversifySources(results: SearchResult[], maxPerDomain: number = 2): SearchResult[] {
+  const domainCounts = new Map<string, number>();
+  const diversified: SearchResult[] = [];
+  
+  for (const result of results) {
+    const domain = new URL(result.url).hostname.replace('www.', '');
+    const count = domainCounts.get(domain) || 0;
+    
+    if (count < maxPerDomain) {
+      diversified.push(result);
+      domainCounts.set(domain, count + 1);
+    }
+  }
+  
+  return diversified;
+}
+
 export async function searchWeb(query: string, numResults: number = 10): Promise<WebSearchResponse> {
   const exaKey = process.env.EXA_API_KEY;
   const tavilyKey = process.env.TAVILY_API_KEY;
@@ -122,7 +168,19 @@ export async function searchWeb(query: string, numResults: number = 10): Promise
       }
     }
 
-    return { results: results.slice(0, numResults), query };
+    // Calculate relevance scores for all results
+    results.forEach(result => {
+      result.score = calculateRelevanceScore(result, query);
+    });
+    
+    // Sort by relevance score (highest first)
+    results.sort((a, b) => (b.score || 0) - (a.score || 0));
+    
+    // Ensure domain diversity (max 2 results per domain)
+    const diversified = diversifySources(results, 2);
+    
+    // Return top N results based on search mode
+    return { results: diversified.slice(0, numResults), query };
   } catch (error) {
     console.error('Web search error:', error);
     return { results: [], query };

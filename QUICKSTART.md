@@ -1,6 +1,6 @@
-# Quick Start - scira
+# Quick Start - Elucidate
 
-Get started with scira in 3 steps!
+Get started with Elucidate in 3 steps!
 
 ## 1. Install Dependencies
 

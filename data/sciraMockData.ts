@@ -1,4 +1,4 @@
-// Mock data for the scira chat interface
+// Mock data for the elucidate chat interface
 
 export const mockRootProps = {
   user: {

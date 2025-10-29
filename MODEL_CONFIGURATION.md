@@ -1,6 +1,6 @@
 # Model Configuration Guide
 
-Configure which AI models to use for each search mode in scira.
+Configure which AI models to use for each search mode in Elucidate.
 
 ## Environment Variables
 

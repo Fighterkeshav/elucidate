@@ -7,7 +7,9 @@ import { SearchModeSelector } from './SearchModeSelector';
 import { shouldShowModelSelector } from '@/lib/search-modes';
 
 interface ChatInputProps {
-  onSubmit: (query: string, searchMode: SearchMode) => void;
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onSubmit: (e: React.FormEvent) => void;
   isLoading?: boolean;
   selectedModel: string;
   onModelChange: (modelId: string) => void;
@@ -15,8 +17,7 @@ interface ChatInputProps {
   onSearchModeChange: (mode: SearchMode) => void;
 }
 
-export function ChatInput({ onSubmit, isLoading, selectedModel, onModelChange, searchMode, onSearchModeChange }: ChatInputProps) {
-  const [query, setQuery] = useState('');
+export function ChatInput({ value, onChange, onSubmit, isLoading, selectedModel, onModelChange, searchMode, onSearchModeChange }: ChatInputProps) {
   const [isModelOpen, setIsModelOpen] = useState(false);
   const [configuredModels, setConfiguredModels] = useState<typeof availableModels>([]);
 
@@ -33,13 +34,7 @@ export function ChatInput({ onSubmit, isLoading, selectedModel, onModelChange, s
       .catch(console.error);
   }, []);
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (query.trim() && !isLoading) {
-      onSubmit(query, searchMode);
-      setQuery('');
-    }
-  };
+
 
   const selectedModelInfo = configuredModels.find(m => m.id === selectedModel);
 
@@ -58,7 +53,7 @@ export function ChatInput({ onSubmit, isLoading, selectedModel, onModelChange, s
 
   return (
     <div className="max-w-4xl mx-auto w-full">
-      <form onSubmit={handleSubmit} className="relative">
+      <form onSubmit={onSubmit} className="relative">
         <div className="flex items-center gap-2 bg-[#2f2f2f] rounded-xl border border-[#3f3f3f] p-2">
           {/* Attach button */}
           <button
@@ -86,8 +81,8 @@ export function ChatInput({ onSubmit, isLoading, selectedModel, onModelChange, s
           {/* Input field */}
           <input
             type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            value={value}
+            onChange={onChange}
             placeholder="Ask a question..."
             disabled={isLoading}
             className="flex-1 bg-transparent text-neutral-100 placeholder-neutral-500 focus:outline-none text-sm px-2"
@@ -181,7 +176,7 @@ export function ChatInput({ onSubmit, isLoading, selectedModel, onModelChange, s
           {/* Submit button */}
           <button
             type="submit"
-            disabled={!query.trim() || isLoading}
+            disabled={!value.trim() || isLoading}
             className="p-2 bg-[#10a37f] hover:bg-[#0d8c6a] disabled:bg-[#1f1f1f] disabled:text-neutral-600 text-white rounded-lg transition-colors disabled:cursor-not-allowed"
           >
             {isLoading ? (

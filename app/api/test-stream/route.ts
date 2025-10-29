@@ -13,7 +13,7 @@ export async function GET() {
     const result = streamText({
       model: openrouter('google/gemini-2.0-flash-exp:free'),
       messages: [
-        { role: 'user', content: 'Say "Hello from scira!" and nothing else.' }
+        { role: 'user', content: 'Say "Hello from Elucidate!" and nothing else.' }
       ],
     });
 
